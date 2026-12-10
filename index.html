@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mario Apps y Juegos. Descubre nuestros videojuegos y aplicaciones para Android.">
+<meta name="theme-color" content="#0b1220">
+<title>Mario Apps y Juegos | Sitio oficial</title>
+
+<style>
+:root {
+  --bg: #0b1220;
+  --card: #15243b;
+  --blue: #60a5fa;
+  --gold: #facc15;
+  --white: #f8fafc;
+  --muted: #a7b8cf;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.6;
+}
+
+header {
+  background: #101c30;
+  border-bottom: 1px solid #263851;
+  padding: 20px 6%;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  margin-right: 18px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+.hero {
+  padding: 100px 20px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #254b7c, transparent 75%),
+    #101c30;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 20px auto 35px;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 25px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.button:hover {
+  background: #1d4ed8;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 22px;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 35px;
+  align-items: center;
+  background: linear-gradient(135deg, #163e49, #15243b);
+  border: 1px solid #34516b;
+  border-radius: 24px;
+  padding: 35px;
+}
+
+.game-art {
+  text-align: center;
+  padding: 35px 10px;
+  background: #0d2938;
+  border-radius: 22px;
+}
+
+.tiles {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.tile {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #f5e4ad;
+  color: #153744;
+  font-size: 27px;
+  font-weight: bold;
+  border-radius: 10px;
+  box-shadow: 0 5px 0 #8e926d;
+}
+
+.tile:nth-child(even) {
+  background: #a8e0d4;
+}
+
+.game-art h3 {
+  margin: 24px 0 0;
+  font-size: 25px;
+}
+
+.big-number {
+  color: var(--gold);
+  font-size: 54px;
+  font-weight: bold;
+}
+
+.status {
+  display: inline-block;
+  background: #423b20;
+  color: #fde68a;
+  padding: 6px 15px;
+  font-size: 12px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.stat {
+  background: #0c1c2c;
+  padding: 15px 8px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.stat small {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #293d58;
+  padding: 28px;
+  border-radius: 18px;
+  transition: transform .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.icon {
+  font-size: 43px;
+}
+
+.coming {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.contact {
+  text-align: center;
+  background: #15243b;
+  border-radius: 22px;
+  padding: 45px 20px;
+}
+
+.contact a {
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+footer {
+  background: #080e19;
+  text-align: center;
+  padding: 35px 20px;
+  color: var(--muted);
+  border-top: 1px solid #263851;
+}
+
+footer a {
+  color: var(--muted);
+  margin: 8px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+footer a:hover {
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .featured {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 65px 20px;
+  }
+
+  nav {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .container {
+    padding: 40px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">🎮 Mario Apps y Juegos</div>
+
+    <div>
+      <a href="#inicio">Inicio</a>
+      <a href="#juegos">Videojuegos</a>
+      <a href="#apps">Aplicaciones</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div>DESARROLLO INDEPENDIENTE PARA ANDROID</div>
+
+  <h1>Diversión, innovación<br>
+    <span>y tecnología.</span>
+  </h1>
+
+  <p>
+    Creamos videojuegos y aplicaciones diseñados
+    para entretener, aprender y facilitar tu vida.
+  </p>
+
+  <a class="button" href="#juegos">
+    Explorar nuestros juegos
+  </a>
+</section>
+
+<section class="container" id="juegos">
+
+  <h2 class="section-title">🎮 Nuestros videojuegos</h2>
+
+  <p class="subtitle">
+    Descubre nuevas aventuras y desafía tu mente.
+  </p>
+
+  <article class="featured">
+
+    <div class="game-art">
+
+      <div class="tiles">
+        <div class="tile">S</div>
+        <div class="tile">O</div>
+        <div class="tile">P</div>
+        <div class="tile">A</div>
+      </div>
+
+      <h3>SOPA DE LETRAS</h3>
+
+      <div class="big-number">10,000</div>
+
+      <div>Entrena tu mente</div>
+
+    </div>
+
+    <div>
+      <span class="status">EN ETAPA DE PRUEBAS</span>
+
+      <h2>Sopa de Letras 10000</h2>
+
+      <p>
+        Explora miles de desafíos, descubre palabras,
+        desbloquea nuevos estilos y completa misiones
+        mientras ejercitas tu mente.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>10,000</strong>
+          <small>Niveles</small>
+        </div>
+
+        <div class="stat">
+          <strong>10</strong>
+          <small>Mundos</small>
+        </div>
+
+        <div class="stat">
+          <strong>40</strong>
+          <small>Estilos</small>
+        </div>
+      </div>
+
+      <p>Próximamente disponible en Google Play.</p>
+
+      <a class="button"
+      href="https://sites.google.com/view/sopa-de-letras-10000">
+        Información y privacidad
+      </a>
+
+    </div>
+
+  </article>
+
+</section>
+
+<section class="container">
+
+  <h2 class="section-title">🚀 Próximos proyectos</h2>
+
+  <p class="subtitle">
+    Ideas y videojuegos que forman parte de nuestro futuro catálogo.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="icon">🐍</div>
+      <h3>Snake 100</h3>
+      <p>El clásico juego de la serpiente con nuevos desafíos y personalización.</p>
+      <span class="coming">EN DESARROLLO</span>
+    </article>
+
+    <article class="card">
+      <div class="icon">🔢</div>
+      <h3>Sudoku 10000</h3>
+      <p>Desafíos numéricos para ejercitar la lógica y la concentración.</p>
+      <span class="coming">PROYECTO FUTURO</span>
+    </article>
+
+    <article class="card">
+      <div class="icon">🧠</div>
+      <h3>Memorama</h3>
+      <p>Entrena tu memoria mediante divertidos desafíos visuales.</p>
+      <span class="coming">PROYECTO FUTURO</span>
+    </article>
+
+  </div>
+
+</section>
+
+<section class="container" id="apps">
+
+  <h2 class="section-title">📱 Nuestras aplicaciones</h2>
+
+  <p class="subtitle">
+    Herramientas prácticas para diferentes necesidades.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="icon">⚖️</div>
+      <h3>Calculadora IMC</h3>
+      <p>Herramienta informativa para calcular el índice de masa corporal.</p>
+      <span class="coming">PROYECTO FUTURO</span>
+    </article>
+
+    <article class="card">
+      <div class="icon">📊</div>
+      <h3>Pediatría Integral PRO</h3>
+      <p>Proyecto de herramientas de referencia y cálculos pediátricos.</p>
+      <span class="coming">PROYECTO FUTURO</span>
+    </article>
+
+  </div>
+
+</section>
+
+<section class="container" id="contacto">
+
+  <div class="contact">
+
+    <h2>📩 Contacto y soporte</h2>
+
+    <p>
+      ¿Tienes dudas, sugerencias o problemas con nuestras aplicaciones?
+      Escríbenos.
+    </p>
+
+    <a href="mailto:appsyjuegos.soporte@outlook.com">
+      appsyjuegos.soporte@outlook.com
+    </a>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <strong>Mario Apps y Juegos</strong>
+
+  <p>Desarrollo independiente de videojuegos y aplicaciones.</p>
+
+  <a href="https://sites.google.com/view/sopa-de-letras-10000">
+    Política de privacidad
+  </a>
+
+  <a href="#contacto">Soporte técnico</a>
+
+  <a href="/app-ads.txt">app-ads.txt</a>
+
+  <p>© 2026 Mario Apps y Juegos. Todos los derechos reservados.</p>
+
+</footer>
+
+</body>
+</html>
